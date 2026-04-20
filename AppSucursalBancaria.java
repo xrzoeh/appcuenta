@@ -14,26 +14,30 @@ public class AppSucursalBancaria {
     public static void main(String[] args) {
 
         int opcion = 0;
-        while (opcion != 4) {
-            menuPrincipal();
-            opcion = Integer.parseInt(entrada.nextLine()); 
-            switch (opcion) {
-                case 1:
-                    crearCliente();
-                    break;
-                case 2:
-                    crearCuenta();
-                    break;
-                case 3:
-                    seleccionarCuenta();
-                    break;
-                case 4:
-                    System.out.println("Fin del programa");
-                    break;
-                default:
-                    System.out.println("Opción no válida, selecciona una opción entre 1 y 4");
-            }
+        try {
+            while (opcion != 4) {
+                menuPrincipal();
+                opcion = Integer.parseInt(entrada.nextLine()); 
+                switch (opcion) {
+                    case 1:
+                        crearCliente();
+                        break;
+                    case 2:
+                        crearCuenta();
+                        break;
+                    case 3:
+                        seleccionarCuenta();
+                        break;
+                    case 4:
+                        System.out.println("Fin del programa");
+                        break;
+                    default:
+                        System.out.println("Opción no válida, selecciona una opción entre 1 y 4");
+                }
+            }}catch (NumberFormatException e) {
+            System.out.println("Opción no válida, selecciona una opción entre 1 y 4");
         }
+        
         entrada.close();
     }
 
@@ -167,38 +171,49 @@ public class AppSucursalBancaria {
     static void seleccionarOpcionCuenta() {
 
         int opcionCuenta = 0;
-        while (opcionCuenta != 4) {
-            menuCuenta();
-            opcionCuenta = Integer.parseInt(entrada.nextLine());  
-            switch (opcionCuenta) {
-                case 1:
-                    ingresar();
-                    break;
-                case 2:
-                    retirar();
-                    break;
-                case 3:
-                    cuentaActiva.verDatos();
-                    break;
-                case 4:
-                    System.out.println("Volviendo al menú principal");
-                    break;
-                default:
-                    System.out.println("Opción no válida");
+        try {
+            while (opcionCuenta != 4) {
+                menuCuenta();
+                opcionCuenta = Integer.parseInt(entrada.nextLine());  
+                switch (opcionCuenta) {
+                    case 1:
+                        ingresar();
+                        break;
+                    case 2:
+                        retirar();
+                        break;
+                    case 3:
+                        cuentaActiva.verDatos();
+                        break;
+                    case 4:
+                        System.out.println("Volviendo al menú principal");
+                        break;
+                    default:
+                        System.out.println("Opción no válida");
+                }
             }
+        } catch (NumberFormatException e) {
+           System.out.println("Opción no válida, selecciona una opción entre 1 y 4");
         }
     }
 
     static void ingresar() {
+         
+        try{
         System.out.println("Indica la cantidad a ingresar");
-        int cantidad = Integer.parseInt(entrada.nextLine());        
+        int cantidad = Integer.parseInt(entrada.nextLine());      
         cuentaActiva.ingreso(cantidad);
+        }catch(NumberFormatException e){System.out.println("indique una cantidad numerica valida");}
+         catch(IngresoNoValidoException e){System.out.println(e);}
+         catch(Exception e){System.out.println("Error: "+e.getMessage());}
     }
 
-    static void retirar() {
+    static void retirar(){
         System.out.println("Indica la cantidad a retirar");
         int cantidad = Integer.parseInt(entrada.nextLine());          
-        cuentaActiva.retiro(cantidad);
+        try {
+            cuentaActiva.retiro(cantidad);
+        } catch (RetiroNoValidoException e) {System.out.println(e);}
     }
 
     static void menuPrincipal() {

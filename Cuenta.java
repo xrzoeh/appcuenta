@@ -54,25 +54,21 @@ public abstract class Cuenta {
     //////////////////////////////////////////////////////
     public abstract void verDatos();
     public abstract void retiro(double cantidad) throws RetiroNoValidoException;
-    //////////////////////////////////////////////////////
+    public abstract void ingreso(double cantidad) throws IngresoNoValidoException;
+        //////////////////////////////////////////////////////
     // MÉTODOS
     //////////////////////////////////////////////////////
 
-    public void ingreso(double cantidad) {
+    
 
         // el ingreso debe ser positivo
-        if (cantidad < 0) {
-            System.out.println("ERROR: No se puede ingresar una cantidad negativa");
-            return;
-        }
-
-        // se ingresa y se registra
-        saldo += cantidad;
+     protected void corfirmarIngreso(Double cantidad){
+         // se retira y se registra
+        saldo -= cantidad;
         movimientos.add(new Movimiento(LocalDateTime.now(), cantidad, Movimiento.INGRESO));
-        System.out.println("Se han ingresado correctamente "+cantidad+"€ en la cuenta "+numeroCuenta);
+        System.out.println("Se ha ingresado correctamente "+cantidad+"€ de la cuenta "+numeroCuenta);
     }
 
-   
     protected void corfirmarRetiro(Double cantidad){
          // se retira y se registra
         saldo -= cantidad;
